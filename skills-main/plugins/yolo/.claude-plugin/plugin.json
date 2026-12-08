@@ -1,0 +1,34 @@
+{
+  "name": "yolo",
+  "displayName": "Ultralytics YOLO",
+  "version": "0.5.4",
+  "description": "Agent skills for Ultralytics YOLO and Platform: model selection, dataset annotation, training, tuning, inference, export, and deployment through the Platform web UI, the Python package, and the yolo and ul CLIs.",
+  "author": {
+    "name": "Ultralytics",
+    "email": "hello@ultralytics.com",
+    "url": "https://www.ultralytics.com"
+  },
+  "homepage": "https://www.ultralytics.com",
+  "repository": "https://github.com/ultralytics/skills",
+  "license": "AGPL-3.0",
+  "keywords": [
+    "ultralytics",
+    "yolo",
+    "computer-vision",
+    "object-detection",
+    "segmentation",
+    "pose",
+    "training",
+    "annotation",
+    "cloud-training",
+    "platform",
+    "onnx",
+    "tensorrt"
+  ],
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://docs.ultralytics.com/integrations/agent-skills",
+  "supportUrl": "https://www.ultralytics.com/support",
+  "privacyPolicyUrl": "https://www.ultralytics.com/legal/privacy",
+  "termsOfServiceUrl": "https://www.ultralytics.com/legal/terms-of-service",
+  "skills": "./skills/"
+}

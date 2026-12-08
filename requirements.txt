@@ -1,0 +1,3 @@
+opencv-python>=4.8
+numpy>=1.23.2
+ai-edge-litert>=2.4.1

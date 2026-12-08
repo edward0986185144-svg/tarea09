@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detector 3D Inmersivo</title>
+  <meta name="description" content="Entorno web 3D inmersivo para detección de objetos en tiempo real con YOLO26 y ONNX Runtime Web." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css?v=3" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="scene"></canvas>
+
+    <div class="overlay overlay-top">
+      <div class="brand">
+        <div class="brand-kicker">OPEN DETECTION LAB</div>
+        <h1>ENTORNO 3D INMERSIVO</h1>
+        <p class="brand-sub">Detección en tiempo real · YOLO26 · Visualización espacial</p>
+      </div>
+      <div class="status-pill" id="statusPill">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">Listo para iniciar</span>
+      </div>
+    </div>
+
+    <div class="overlay overlay-left">
+      <div class="panel">
+        <div class="panel-title">OBJETOS DETECTADOS</div>
+        <div id="classList" class="class-list"></div>
+      </div>
+      <div class="panel panel-small">
+        <div class="panel-title">SEÑAL</div>
+        <div class="stats">
+          <div class="stat"><span class="stat-label">FPS</span><span class="stat-value" id="fpsValue">0</span></div>
+          <div class="stat"><span class="stat-label">Inferencia</span><span class="stat-value" id="inferValue">-</span></div>
+          <div class="stat"><span class="stat-label">Objetos</span><span class="stat-value" id="countValue">0</span></div>
+          <div class="stat"><span class="stat-label">Modelo</span><span class="stat-value stat-value-small" id="modelValue">-</span></div>
+        </div>
+      </div>
+      <div class="panel panel-small">
+        <div class="panel-title">ROSTROS · S / R</div>
+        <div class="face-register">
+          <div class="face-preview" id="facePreview">
+            <img id="facePreviewImg" alt="Rostro capturado" />
+            <span id="facePreviewHint">Sin captura</span>
+          </div>
+          <div class="face-form">
+            <input id="faceName" class="face-input" type="text" placeholder="Nombre de la persona"
+                   autocomplete="off" spellcheck="false" />
+            <div class="face-buttons">
+              <button id="faceCaptureBtn" class="btn btn-mini" type="button">CAPTURAR (S)</button>
+              <button id="faceSaveBtn" class="btn btn-mini btn-primary" type="button" disabled>GUARDAR (R)</button>
+              <button id="faceLoadBtn" class="btn btn-mini" type="button">CARGAR FOTO</button>
+            </div>
+          </div>
+        </div>
+        <div class="face-status" id="faceStatus">Presiona S para capturar un rostro.</div>
+        <div class="face-list" id="faceList"></div>
+        <input id="faceFileInput" type="file" accept="image/*" hidden />
+      </div>
+    </div>
+
+    <div class="overlay overlay-right">
+      <div class="panel">
+        <div class="panel-title">CÁMARA / MODELO</div>
+        <div class="video-frame">
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="debugCanvas" class="debug-canvas"></canvas>
+          <div class="video-corners">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <p class="hint">La cámara alimenta el modelo. Las detecciones se proyectan como entidades 3D en el espacio.</p>
+      </div>
+    </div>
+
+    <div class="overlay overlay-bottom">
+      <div class="controls">
+        <button id="startBtn" class="btn btn-primary">
+          <span class="btn-icon">▶</span> INICIAR EXPERIENCIA
+        </button>
+        <button id="pauseBtn" class="btn" disabled>
+          <span class="btn-icon">⏸</span> PAUSAR
+        </button>
+        <button id="flipBtn" class="btn" disabled>
+          <span class="btn-icon">⇄</span> ESPEJO
+        </button>
+        <label class="slider-control">
+          <span>UMBRAL <strong id="thresholdLabel">35%</strong></span>
+          <input id="thresholdRange" type="range" min="10" max="90" value="35" />
+        </label>
+        <label class="model-control">
+          <span>MODELO</span>
+          <select id="modelSelect">
+            <option value="m">MÁXIMA (m)</option>
+            <option value="s">EQUILIBRADO (s)</option>
+            <option value="n">RÁPIDO (n)</option>
+          </select>
+        </label>
+      </div>
+      <div class="bottom-note">
+        <span>Arrastra para orbitar · Rueda para acercar · S captura un rostro · R lo guarda · La escena reacciona a lo que ve el modelo</span>
+      </div>
+    </div>
+
+    <div id="startScreen" class="start-screen">
+      <div class="start-card">
+        <div class="start-kicker">PROYECTO / TAREA 09</div>
+        <h2>DETECTOR DE OBJETOS<br><span class="accent">EN ESPACIO 3D</span></h2>
+        <p>
+          Convierte la salida del modelo de detección en una experiencia web inmersiva.
+          La webcam captura el mundo real y cada objeto reconocido cobra vida como una entidad
+          tridimensional dentro del entorno.
+        </p>
+        <div class="start-tags">
+          <span>Persona</span><span>Botella</span><span>Silla</span><span>Laptop</span><span>Mouse</span><span>Teclado</span><span>Celular</span>
+        </div>
+        <button id="startBtnHero" class="btn btn-primary btn-large">
+          <span class="btn-icon">◉</span> ENTRAR AL ENTORNO
+        </button>
+        <p class="start-foot">La experiencia comenzará automáticamente en 5 segundos. Se solicitará permiso para usar la cámara. Funciona mejor servido por HTTP (por ejemplo: <code>python -m http.server 8000</code>).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Librerías locales: evitan depender de CDN y aceleran la carga -->
+  <script src="./vendor/three.min.js"></script>
+  <script src="./vendor/tf.min.js"></script>
+  <!-- ONNX Runtime Web + detector YOLO26n (modelo local en vendor/yolo) -->
+  <script src="./vendor/ort/ort.min.js"></script>
+  <script src="./yolo.js"></script>
+  <!-- Reconocimiento facial: se carga bajo demanda (S/R) para no frenar el inicio -->
+
+  <script src="./app.js"></script>
+</body>
+</html>

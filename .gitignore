@@ -1,0 +1,19 @@
+# Entornos y cachés de Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# Logs del servidor local
+*.log
+
+# Fotos personales (no se publican)
+rostros_conocidos/
+
+# ONNX duplicados de modelos/yolo (la web usa web/vendor/yolo)
+modelos/yolo/*.onnx
+
+# Capturas locales
+capturas/

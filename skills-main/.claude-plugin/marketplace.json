@@ -1,0 +1,16 @@
+{
+  "name": "ultralytics",
+  "description": "Ultralytics YOLO agent skills for the full computer-vision lifecycle.",
+  "owner": {
+    "name": "Ultralytics",
+    "url": "https://www.ultralytics.com"
+  },
+  "plugins": [
+    {
+      "name": "yolo",
+      "category": "development",
+      "source": "./plugins/yolo",
+      "homepage": "https://github.com/ultralytics/skills"
+    }
+  ]
+}
