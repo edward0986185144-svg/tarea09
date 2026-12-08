@@ -1438,11 +1438,13 @@
     try {
       dom.startBtn.disabled = true;
       dom.startBtnHero.disabled = true;
+      // La portada desaparece de inmediato (a los 5 s), sin esperar a la cámara.
+      dom.startScreen.classList.add('hidden');
+      setStatus('Iniciando cámara…', 'loading');
       await startWebcam();
       if (!state.model) { await loadModel(); }
       state.running = true;
       state.paused = false;
-      dom.startScreen.classList.add('hidden');
       dom.startBtn.innerHTML = '<span class="btn-icon">●</span> ACTIVO';
       dom.startBtn.disabled = true;
       dom.pauseBtn.disabled = false;
@@ -1457,6 +1459,9 @@
       }
     } catch (err) {
       console.error(err);
+      // Si falla la cámara/modelo, vuelve a mostrar la portada para reintentar.
+      dom.startScreen.classList.remove('hidden');
+      dom.startBtnHero.innerHTML = '<span class="btn-icon">◉</span> ENTRAR AL ENTORNO';
       setStatus('Error: ' + (err.message || err), 'error');
       dom.startBtn.disabled = false;
       dom.startBtnHero.disabled = false;
@@ -1468,7 +1473,8 @@
 
   function togglePause() {
     if (!state.running) return;
-    state.paused = !state.paused;    dom.pauseBtn.innerHTML = state.paused
+    state.paused = !state.paused;
+    dom.pauseBtn.innerHTML = state.paused
       ? '<span class="btn-icon">▶</span> REANUDAR'
       : '<span class="btn-icon">⏸</span> PAUSAR';
     setStatus(state.paused ? 'En pausa' : 'Detectando en tiempo real', state.paused ? '' : 'live');
